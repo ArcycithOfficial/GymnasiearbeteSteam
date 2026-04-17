@@ -1,0 +1,383 @@
+{
+  "timestamp": "2025-12-08T08:10:27.977Z",
+  "data": {
+    "Indie": {
+      "totalPlayers": 477757,
+      "count": 50,
+      "avgPlayersPerGame": 9555,
+      "percentage": 2.57,
+      "avgPrice": 19.31,
+      "avgReviewScore": 8.04,
+      "positiveRatio": 93.78
+    },
+    "Action": {
+      "totalPlayers": 1609309,
+      "count": 50,
+      "avgPlayersPerGame": 32186,
+      "percentage": 8.67,
+      "avgPrice": 26.29,
+      "avgReviewScore": 7.36,
+      "positiveRatio": 84.32
+    },
+    "Adventure": {
+      "totalPlayers": 815309,
+      "count": 50,
+      "avgPlayersPerGame": 16306,
+      "percentage": 4.39,
+      "avgPrice": 47.24,
+      "avgReviewScore": 7.48,
+      "positiveRatio": 85.26
+    },
+    "Casual": {
+      "totalPlayers": 203708,
+      "count": 50,
+      "avgPlayersPerGame": 4074,
+      "percentage": 1.1,
+      "avgPrice": 0,
+      "avgReviewScore": 7.24,
+      "positiveRatio": 92.07
+    },
+    "Singleplayer": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Multiplayer": {
+      "totalPlayers": 587182,
+      "count": 50,
+      "avgPlayersPerGame": 11744,
+      "percentage": 3.16,
+      "avgPrice": 27.31,
+      "avgReviewScore": 6.2,
+      "positiveRatio": 73.38
+    },
+    "RPG": {
+      "totalPlayers": 532801,
+      "count": 50,
+      "avgPlayersPerGame": 10656,
+      "percentage": 2.87,
+      "avgPrice": 26.59,
+      "avgReviewScore": 7.38,
+      "positiveRatio": 91.02
+    },
+    "Simulation": {
+      "totalPlayers": 417498,
+      "count": 50,
+      "avgPlayersPerGame": 8350,
+      "percentage": 2.25,
+      "avgPrice": 24.25,
+      "avgReviewScore": 7.26,
+      "positiveRatio": 92.95
+    },
+    "Strategy": {
+      "totalPlayers": 297755,
+      "count": 50,
+      "avgPlayersPerGame": 5955,
+      "percentage": 1.6,
+      "avgPrice": 28.82,
+      "avgReviewScore": 7.72,
+      "positiveRatio": 92.68
+    },
+    "Early Access": {
+      "totalPlayers": 166815,
+      "count": 50,
+      "avgPlayersPerGame": 3336,
+      "percentage": 0.9,
+      "avgPrice": 22.2,
+      "avgReviewScore": 6.94,
+      "positiveRatio": 90.14
+    },
+    "2D": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "3D": {
+      "totalPlayers": 167262,
+      "count": 50,
+      "avgPlayersPerGame": 3345,
+      "percentage": 0.9,
+      "avgPrice": 26.5,
+      "avgReviewScore": 7.1,
+      "positiveRatio": 91.18
+    },
+    "Free to Play": {
+      "totalPlayers": 1286344,
+      "count": 50,
+      "avgPlayersPerGame": 25727,
+      "percentage": 6.93,
+      "avgPrice": 0,
+      "avgReviewScore": 5.98,
+      "positiveRatio": 77.19
+    },
+    "Atmospheric": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Colorful": {
+      "totalPlayers": 97719,
+      "count": 50,
+      "avgPlayersPerGame": 1954,
+      "percentage": 0.53,
+      "avgPrice": 17.29,
+      "avgReviewScore": 7.6,
+      "positiveRatio": 87.45
+    },
+    "Story Rich": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Fantasy": {
+      "totalPlayers": 216822,
+      "count": 50,
+      "avgPlayersPerGame": 4336,
+      "percentage": 1.17,
+      "avgPrice": 24.52,
+      "avgReviewScore": 7.32,
+      "positiveRatio": 90.44
+    },
+    "Exploration": {
+      "totalPlayers": 280670,
+      "count": 50,
+      "avgPlayersPerGame": 5613,
+      "percentage": 1.51,
+      "avgPrice": 25.4,
+      "avgReviewScore": 8.18,
+      "positiveRatio": 93.24
+    },
+    "Cute": {
+      "totalPlayers": 186933,
+      "count": 50,
+      "avgPlayersPerGame": 3739,
+      "percentage": 1.01,
+      "avgPrice": 18.35,
+      "avgReviewScore": 7.9,
+      "positiveRatio": 92.98
+    },
+    "Puzzle": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Pixel Graphics": {
+      "totalPlayers": 134042,
+      "count": 50,
+      "avgPlayersPerGame": 2681,
+      "percentage": 0.72,
+      "avgPrice": 13.72,
+      "avgReviewScore": 8.02,
+      "positiveRatio": 96.38
+    },
+    "Combat": {
+      "totalPlayers": 212267,
+      "count": 50,
+      "avgPlayersPerGame": 4245,
+      "percentage": 1.14,
+      "avgPrice": 33.98,
+      "avgReviewScore": 6.72,
+      "positiveRatio": 87.24
+    },
+    "First-Person": {
+      "totalPlayers": 1641679,
+      "count": 50,
+      "avgPlayersPerGame": 32834,
+      "percentage": 8.84,
+      "avgPrice": 21.7,
+      "avgReviewScore": 7.46,
+      "positiveRatio": 85.11
+    },
+    "Action-Adventure": {
+      "totalPlayers": 81082,
+      "count": 50,
+      "avgPlayersPerGame": 1622,
+      "percentage": 0.44,
+      "avgPrice": 23.01,
+      "avgReviewScore": 7.78,
+      "positiveRatio": 92.9
+    },
+    "Sports": {
+      "totalPlayers": 101309,
+      "count": 50,
+      "avgPlayersPerGame": 2026,
+      "percentage": 0.55,
+      "avgPrice": 26.6,
+      "avgReviewScore": 6.54,
+      "positiveRatio": 81.77
+    },
+    "Horror": {
+      "totalPlayers": 743551,
+      "count": 50,
+      "avgPlayersPerGame": 14871,
+      "percentage": 4.01,
+      "avgPrice": 19.95,
+      "avgReviewScore": 7.78,
+      "positiveRatio": 86.51
+    },
+    "Sci-Fi": {
+      "totalPlayers": 330513,
+      "count": 50,
+      "avgPlayersPerGame": 6610,
+      "percentage": 1.78,
+      "avgPrice": 23.26,
+      "avgReviewScore": 7.56,
+      "positiveRatio": 90.58
+    },
+    "Third-Person": {
+      "totalPlayers": 1602,
+      "count": 50,
+      "avgPlayersPerGame": 32,
+      "percentage": 0.01,
+      "avgPrice": 9.89,
+      "avgReviewScore": 3.64,
+      "positiveRatio": 83.79
+    },
+    "Shooter": {
+      "totalPlayers": 1619640,
+      "count": 50,
+      "avgPlayersPerGame": 32393,
+      "percentage": 8.73,
+      "avgPrice": 21.02,
+      "avgReviewScore": 7.16,
+      "positiveRatio": 83.58
+    },
+    "PvE": {
+      "totalPlayers": 366943,
+      "count": 50,
+      "avgPlayersPerGame": 7339,
+      "percentage": 1.98,
+      "avgPrice": 28.35,
+      "avgReviewScore": 6.8,
+      "positiveRatio": 87.03
+    },
+    "PvP": {
+      "totalPlayers": 1358692,
+      "count": 50,
+      "avgPlayersPerGame": 27174,
+      "percentage": 7.32,
+      "avgPrice": 24.31,
+      "avgReviewScore": 6.7,
+      "positiveRatio": 82.4
+    },
+    "Sexual-Content": {
+      "totalPlayers": 1604,
+      "count": 50,
+      "avgPlayersPerGame": 32,
+      "percentage": 0.01,
+      "avgPrice": 9.33,
+      "avgReviewScore": 3.64,
+      "positiveRatio": 83.79
+    },
+    "Racing": {
+      "totalPlayers": 96250,
+      "count": 49,
+      "avgPlayersPerGame": 1964,
+      "percentage": 0.52,
+      "avgPrice": 25.3,
+      "avgReviewScore": 6.96,
+      "positiveRatio": 88.98
+    },
+    "Open World": {
+      "totalPlayers": 967301,
+      "count": 50,
+      "avgPlayersPerGame": 19346,
+      "percentage": 5.21,
+      "avgPrice": 25.97,
+      "avgReviewScore": 7.38,
+      "positiveRatio": 86.67
+    },
+    "Survival": {
+      "totalPlayers": 814953,
+      "count": 50,
+      "avgPlayersPerGame": 16299,
+      "percentage": 4.39,
+      "avgPrice": 19.21,
+      "avgReviewScore": 7.62,
+      "positiveRatio": 86.51
+    },
+    "Platformer": {
+      "totalPlayers": 76517,
+      "count": 50,
+      "avgPlayersPerGame": 1530,
+      "percentage": 0.41,
+      "avgPrice": 14.5,
+      "avgReviewScore": 8.14,
+      "positiveRatio": 94.24
+    },
+    "Cartoony": {
+      "totalPlayers": 122816,
+      "count": 50,
+      "avgPlayersPerGame": 2456,
+      "percentage": 0.66,
+      "avgPrice": 17.85,
+      "avgReviewScore": 7.78,
+      "positiveRatio": 92.67
+    },
+    "Comedy": {
+      "totalPlayers": 288701,
+      "count": 50,
+      "avgPlayersPerGame": 5774,
+      "percentage": 1.56,
+      "avgPrice": 16.27,
+      "avgReviewScore": 7.86,
+      "positiveRatio": 89.49
+    },
+    "FPS": {
+      "totalPlayers": 1636635,
+      "count": 50,
+      "avgPlayersPerGame": 32733,
+      "percentage": 8.82,
+      "avgPrice": 21.73,
+      "avgReviewScore": 7.28,
+      "positiveRatio": 84.24
+    },
+    "VR": {
+      "totalPlayers": 139771,
+      "count": 50,
+      "avgPlayersPerGame": 2795,
+      "percentage": 0.75,
+      "avgPrice": 25.23,
+      "avgReviewScore": 7.46,
+      "positiveRatio": 92.14
+    },
+    "Dating Sim": {
+      "totalPlayers": 286766,
+      "count": 50,
+      "avgPlayersPerGame": 5735,
+      "percentage": 1.54,
+      "avgPrice": 26.84,
+      "avgReviewScore": 7.32,
+      "positiveRatio": 89.6
+    },
+    "Zombies": {
+      "totalPlayers": 195850,
+      "count": 50,
+      "avgPlayersPerGame": 3917,
+      "percentage": 1.06,
+      "avgPrice": 23.44,
+      "avgReviewScore": 7.64,
+      "positiveRatio": 91.66
+    }
+  }
+}

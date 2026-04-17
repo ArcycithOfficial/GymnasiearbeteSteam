@@ -1,0 +1,86 @@
+{
+  "timestamp": "2025-12-05T12:08:18.504Z",
+  "data": {
+    "Indie": {
+      "totalPlayers": 97676,
+      "count": 5,
+      "avgPlayersPerGame": 19535,
+      "percentage": 2.62,
+      "avgPrice": 13.83,
+      "avgReviewScore": 8.4,
+      "positiveRatio": 96.84
+    },
+    "Action": {
+      "totalPlayers": 1758435,
+      "count": 5,
+      "avgPlayersPerGame": 351687,
+      "percentage": 47.1,
+      "avgPrice": 9.75,
+      "avgReviewScore": 7.2,
+      "positiveRatio": 79.77
+    },
+    "Adventure": {
+      "totalPlayers": 697643,
+      "count": 5,
+      "avgPlayersPerGame": 139529,
+      "percentage": 18.69,
+      "avgPrice": 59.99,
+      "avgReviewScore": 6.4,
+      "positiveRatio": 71.9
+    },
+    "Casual": {
+      "totalPlayers": 182249,
+      "count": 5,
+      "avgPlayersPerGame": 36450,
+      "percentage": 4.88,
+      "avgPrice": 5.89,
+      "avgReviewScore": 8.4,
+      "positiveRatio": 96.13
+    },
+    "Singleplayer": {
+      "totalPlayers": 118424,
+      "count": 5,
+      "avgPlayersPerGame": 23685,
+      "percentage": 3.17,
+      "avgPrice": 34.87,
+      "avgReviewScore": 7,
+      "positiveRatio": 88.18
+    },
+    "Multiplayer": {
+      "totalPlayers": 563069,
+      "count": 5,
+      "avgPlayersPerGame": 112614,
+      "percentage": 15.08,
+      "avgPrice": 59.99,
+      "avgReviewScore": 5.8,
+      "positiveRatio": 57.57
+    },
+    "RPG": {
+      "totalPlayers": 72772,
+      "count": 5,
+      "avgPlayersPerGame": 14554,
+      "percentage": 1.95,
+      "avgPrice": 37.87,
+      "avgReviewScore": 7.2,
+      "positiveRatio": 93.25
+    },
+    "Simulation": {
+      "totalPlayers": 166765,
+      "count": 5,
+      "avgPlayersPerGame": 33353,
+      "percentage": 4.47,
+      "avgPrice": 13.59,
+      "avgReviewScore": 8.2,
+      "positiveRatio": 97.14
+    },
+    "Strategy": {
+      "totalPlayers": 76052,
+      "count": 5,
+      "avgPlayersPerGame": 15210,
+      "percentage": 2.04,
+      "avgPrice": 32.32,
+      "avgReviewScore": 7.4,
+      "positiveRatio": 95.29
+    }
+  }
+}

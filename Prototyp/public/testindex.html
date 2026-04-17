@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Steam — Hourly Genre Dashboard (Players · Reviews · Price)</title>
+
+<!-- Bootstrap & Chart.js -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<style>
+  body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin:20px; background:#f6f7fb; color:#111; }
+  h1 { font-size:1.6rem; margin-bottom:6px; }
+  .card { border-radius:10px; box-shadow:0 6px 18px rgba(12,20,40,0.06); padding:14px; }
+  .small-note { color:#666; font-size:0.9rem; margin-bottom:6px; }
+  .chart-wrap { height: 300px; } /* keeps charts reasonable size */
+  canvas { max-width:100%; }
+  .table-compact td, .table-compact th { padding:.35rem .5rem; font-size:0.9rem; }
+  .genre-color { width:14px; height:14px; display:inline-block; margin-right:6px; border-radius:3px; vertical-align:middle;}
+  .controls { gap:8px; display:flex; align-items:center; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Steam — Hourly Genre Dashboard</h1>
+  <p class="small-note">Pick a day to load hourly data (24h). Line charts show each genre across the day. The pie + table show the most recent hour available.</p>
+
+  <div class="d-flex controls mb-3">
+    <label class="me-2">Date:
+      <input id="dateInput" type="text" class="form-control ms-2" style="width:140px" placeholder="YYYY-MM-DD">
+    </label>
+
+    <select id="recentSelect" class="form-select" style="width:170px">
+      <!-- common recent days filled in by script -->
+    </select>
+
+    <button id="loadBtn" class="btn btn-primary">Load</button>
+    <div id="status" class="ms-3 text-muted" style="line-height:2">Ready</div>
+  </div>
+
+  <!-- Row: Players -->
+  <div class="row mb-4 align-items-start">
+    <div class="col-lg-8">
+      <div class="card">
+        <h5>Players — daily (all genres)</h5>
+        <div class="chart-wrap">
+          <canvas id="linePlayers"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card">
+        <h6>Players — latest hour</h6>
+        <div class="chart-wrap">
+          <canvas id="piePlayers"></canvas>
+        </div>
+        <div id="playersTableWrap" class="mt-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row: Reviews -->
+  <div class="row mb-4 align-items-start">
+    <div class="col-lg-8">
+      <div class="card">
+        <h5>Review score — daily (all genres)</h5>
+        <div class="chart-wrap">
+          <canvas id="lineReviews"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card">
+        <h6>Review score — latest hour</h6>
+        <div class="chart-wrap">
+          <canvas id="pieReviews"></canvas>
+        </div>
+        <div id="reviewsTableWrap" class="mt-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row: Price -->
+  <div class="row mb-4 align-items-start">
+    <div class="col-lg-8">
+      <div class="card">
+        <h5>Price — daily (all genres)</h5>
+        <div class="chart-wrap">
+          <canvas id="linePrice"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card">
+        <h6>Price — latest hour</h6>
+        <div class="chart-wrap">
+          <canvas id="piePrice"></canvas>
+        </div>
+        <div id="priceTableWrap" class="mt-2"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/*
+ Assumptions:
+ - hourly summary files are at:
+   DATA/player_counts/hourly/YYYY/MM/DD/HH/summary.json
+ - each summary.json structure: { "timestamp": "...", "data": { "Genre": { totalPlayers, count, avgPlayersPerGame, percentage, avgPrice, avgReviewScore, positiveRatio }, ... } }
+*/
+
+// small helpers
+const $ = (id)=>document.getElementById(id);
+function setStatus(s){ $('status').textContent = s; }
+
+const lineCharts = { players: null, reviews: null, price: null };
+const pieCharts  = { players: null, reviews: null, price: null };
+
+// default date: today (local)
+const todayISO = new Date().toISOString().slice(0,10);
+$('dateInput').value = todayISO;
+
+// populate recentSelect with last 7 days and "Custom" option
+function populateRecentDays(){
+  const sel = $('recentSelect');
+  sel.innerHTML = '';
+  for(let i=0;i<7;i++){
+    const d = new Date();
+    d.setDate(d.getDate()-i);
+    const txt = d.toISOString().slice(0,10);
+    const opt = document.createElement('option'); opt.value = txt; opt.text = txt;
+    sel.appendChild(opt);
+  }
+  const opt = document.createElement('option'); opt.value='custom'; opt.text='— Custom date —';
+  sel.appendChild(opt);
+  sel.value = todayISO;
+}
+populateRecentDays();
+$('recentSelect').addEventListener('change', ()=>{
+  if($('recentSelect').value === 'custom') return;
+  $('dateInput').value = $('recentSelect').value;
+});
+
+function colorForIndex(i){
+  return `hsl(${(i*43)%360} 70% 45%)`;
+}
+
+function destroyAllCharts(){
+  Object.values(lineCharts).forEach(c=>{ if(c) c.destroy(); });
+  Object.values(pieCharts).forEach(c=>{ if(c) c.destroy(); });
+}
+
+// load hourly data for a chosen day string "YYYY-MM-DD"
+async function loadHourlyDay(dayStr){
+  setStatus('Loading hourly files...');
+  const [year, month, day] = dayStr.split('-');
+  const base = `DATA/player_counts/hourly/${year}/${month}/${day}`;
+
+  // attempt to read 00-23; collect those that exist
+  const hourKeys = Array.from({length:24}, (_,i)=>String(i).padStart(2,'0'));
+  const hourlyFiles = [];
+  for(const hh of hourKeys){
+    const path = `${base}/${hh}/summary.json`;
+    try {
+      const resp = await fetch(path);
+      if(!resp.ok) continue;
+      const json = await resp.json();
+      // ensure structure exists
+      if(json && json.data && Object.keys(json.data).length>0){
+        hourlyFiles.push({ hour: hh, data: json.data, timestamp: json.timestamp || null });
+      } else {
+        // If data empty, still push but mark empty
+        hourlyFiles.push({ hour: hh, data: {}, timestamp: json?.timestamp || null });
+      }
+    } catch(err){
+      // ignore missing
+    }
+  }
+
+  if(hourlyFiles.length===0){
+    setStatus('No hourly data files found for this date.');
+    return null;
+  }
+
+  setStatus(`Loaded ${hourlyFiles.length} hourly files.`);
+  return hourlyFiles;
+}
+
+// Build genres list from hourly files
+function collectGenres(hourlyFiles){
+  const set = new Set();
+  for(const hf of hourlyFiles){
+    for(const g of Object.keys(hf.data || {})) set.add(g);
+  }
+  return Array.from(set).sort();
+}
+
+// Build times array (hours present) in order
+function hourLabels(hourlyFiles){
+  // keep all 24 labels but we map missing -> 0 values
+  return Array.from({length:24},(_,i)=>String(i).padStart(2,'0'));
+}
+
+// Prepare series per genre for metricKey
+function buildGenreSeries(hourlyFiles, genres, metricKey){
+  // map hour->data for quick access
+  const map = {};
+  for(const hf of hourlyFiles) map[hf.hour] = hf.data || {};
+
+  const labels = hourLabels(hourlyFiles); // 00..23
+  const series = genres.map((g, idx)=>{
+    const data = labels.map(hh=>{
+      const gObj = map[hh] && map[hh][g];
+      if(!gObj) return 0;
+      // metricKey: 'totalPlayers', 'avgReviewScore', 'avgPrice'
+      return Number(gObj[metricKey] ?? 0);
+    });
+    return { label: g, data, borderColor: colorForIndex(idx), backgroundColor: colorForIndex(idx) };
+  });
+  return { labels: hourLabels(hourlyFiles), series };
+}
+
+// render line chart
+function renderLine(canvasId, labels, series, yLabel){
+  const ctx = $(canvasId);
+  if(!ctx) return null;
+  if(window[canvasId]) { try{ window[canvasId].destroy(); }catch{} }
+  const datasets = series.map(s=>({
+    label: s.label,
+    data: s.data,
+    borderColor: s.borderColor,
+    backgroundColor: s.backgroundColor,
+    tension: 0.25,
+    pointRadius: 2,
+    fill: false,
+  }));
+  const chart = new Chart(ctx, {
+    type: 'line',
+    data: { labels, datasets },
+    options: {
+      maintainAspectRatio: false,
+      plugins: { legend: { position: 'right', maxHeight:120 } },
+      scales: {
+        x: { title: { display:false } },
+        y: { title: { display:true, text: yLabel } }
+      }
+    }
+  });
+  window[canvasId] = chart;
+  return chart;
+}
+
+// render pie + table
+function renderPieAndTable(pieCanvasId, wrapDivId, genres, values, valueFormatter, valueLabel){
+  // Destroy existing
+  if(window[pieCanvasId]) { try{ window[pieCanvasId].destroy(); }catch{} }
+
+  const ctx = $(pieCanvasId);
+  const total = values.reduce((s,v)=>s+v,0) || 1;
+  const background = genres.map((_,i)=>colorForIndex(i));
+  const chart = new Chart(ctx, {
+    type: 'pie',
+    data: { labels: genres, datasets: [{ data: values, backgroundColor: background }] },
+    options: { maintainAspectRatio:false, plugins:{ legend:{ position:'right', labels:{boxWidth:12} } } }
+  });
+  window[pieCanvasId] = chart;
+
+  // table (genre, value, %) sorted desc
+  const wrap = $(wrapDivId);
+  const pairs = genres.map((g,i)=>({ g, v: values[i] }));
+  pairs.sort((a,b)=>b.v - a.v);
+  const rows = pairs.map(p=>{
+    const pct = total ? ((p.v/total)*100).toFixed(2)+'%' : '0%';
+    return `<tr>
+      <td style="width:6%"><span class="genre-color" style="background:${colorForIndex(genres.indexOf(p.g))}"></span></td>
+      <td><strong>${p.g}</strong></td>
+      <td class="text-end">${valueFormatter(p.v)}</td>
+      <td class="text-end text-muted" style="width:90px">${pct}</td>
+    </tr>`;
+  }).join('');
+  wrap.innerHTML = `
+    <div style="max-height:160px; overflow:auto;">
+      <table class="table table-sm table-compact mb-0">
+        <thead><tr><th></th><th>Genre</th><th class="text-end">${valueLabel}</th><th></th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>
+  `;
+}
+
+// Update all charts for a day
+async function updateAllForDay(dayStr){
+  destroyAllCharts();
+  setStatus('Fetching hourly day files...');
+  const hourlyFiles = await loadHourlyDay(dayStr);
+  if(!hourlyFiles) {
+    // clear UI
+    setStatus('No data for that day.');
+    return;
+  }
+
+  const genres = collectGenres(hourlyFiles);
+  if(genres.length===0){
+    setStatus('No genre data found in files.');
+    return;
+  }
+
+  // Use full 24 labels
+  const labels = hourLabels(hourlyFiles);
+
+  // Build series and render players line (metricKey = 'totalPlayers')
+  const playersSeriesObj = buildGenreSeries(hourlyFiles, genres, 'totalPlayers');
+  lineCharts.players = renderLine('linePlayers', playersSeriesObj.labels, playersSeriesObj.series, 'Players');
+
+  // Reviews line (avgReviewScore)
+  const reviewsSeriesObj = buildGenreSeries(hourlyFiles, genres, 'avgReviewScore');
+  lineCharts.reviews = renderLine('lineReviews', reviewsSeriesObj.labels, reviewsSeriesObj.series, 'Avg review score');
+
+  // Price line (avgPrice)
+  const priceSeriesObj = buildGenreSeries(hourlyFiles, genres, 'avgPrice');
+  lineCharts.price = renderLine('linePrice', priceSeriesObj.labels, priceSeriesObj.series, 'Avg price');
+
+  // Determine latest hour available (highest hour that had data)
+  const existingHours = hourlyFiles.filter(hf=> Object.keys(hf.data||{}).length>0 ).map(h=>h.hour);
+  const latestHour = existingHours.length ? existingHours.sort().slice(-1)[0] : hourlyFiles.slice(-1)[0].hour;
+  const latestObj = hourlyFiles.find(h=>h.hour===latestHour) || { data: {} };
+
+  // Build pie values arrays (matching genres order)
+  const playersValues = genres.map(g => Number(latestObj.data?.[g]?.totalPlayers || 0));
+  const reviewsValues = genres.map(g => Number(latestObj.data?.[g]?.avgReviewScore || 0));
+  const priceValues = genres.map(g => Number(latestObj.data?.[g]?.avgPrice || 0));
+
+  // Render pies + tables
+  renderPieAndTable('piePlayers','playersTableWrap',genres,playersValues, v=>v.toLocaleString(),'Players');
+  renderPieAndTable('pieReviews','reviewsTableWrap',genres,reviewsValues, v=> (v? Number(v).toFixed(2):'0.00'),'Avg score');
+  renderPieAndTable('piePrice','priceTableWrap',genres,priceValues, v=> v? v.toFixed(2):'0.00','Avg price');
+
+  setStatus(`Loaded ${hourlyFiles.length} hourly files — latest hour: ${latestHour}`);
+}
+
+// UI wiring
+$('loadBtn').addEventListener('click', ()=>{
+  const val = $('dateInput').value.trim();
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(val)){ alert('Enter date as YYYY-MM-DD'); return; }
+  updateAllForDay(val);
+});
+
+// auto load initial date
+updateAllForDay($('dateInput').value);
+
+</script>
+</body>
+</html>

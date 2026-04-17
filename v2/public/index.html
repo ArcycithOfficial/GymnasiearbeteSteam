@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Steam — Hourly Genre Dashboard (Players · Reviews · Price)</title>
+
+<!-- Bootstrap & Chart.js -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<style>
+  body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin:20px; background:#f6f7fb; color:#111; }
+  h1 { font-size:1.6rem; margin-bottom:6px; }
+  .card { border-radius:10px; box-shadow:0 6px 18px rgba(12,20,40,0.06); padding:14px; }
+  .small-note { color:#666; font-size:0.9rem; margin-bottom:6px; }
+  .chart-wrap { height: 300px; } /* keeps charts reasonable size */
+  canvas { max-width:100%; }
+  .table-compact td, .table-compact th { padding:.35rem .5rem; font-size:0.9rem; }
+  .genre-color { width:14px; height:14px; display:inline-block; margin-right:6px; border-radius:3px; vertical-align:middle;}
+  .controls { gap:8px; display:flex; align-items:center; flex-wrap:wrap; }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <h1>Steam — Hourly Genre Dashboard</h1>
+  <p class="small-note">Pick a day to load hourly data (24h). Line charts show each genre across the day. The pie + table show the most recent hour available. All-time players chart below.</p>
+
+  <div class="d-flex controls mb-3">
+    <label class="me-2">Date:
+      <input id="dateInput" type="text" class="form-control ms-2" style="width:140px" placeholder="YYYY-MM-DD">
+    </label>
+
+    <select id="recentSelect" class="form-select" style="width:170px">
+      <!-- common recent days filled in by script -->
+    </select>
+
+    <button id="loadBtn" class="btn btn-primary">Load</button>
+    <div id="status" class="ms-3 text-muted" style="line-height:2">Ready</div>
+  </div>
+
+  <!-- Row: Players -->
+  <div class="row mb-4 align-items-start">
+    <div class="col-lg-8">
+      <div class="card">
+        <h5>Players — daily (all genres)</h5>
+        <div class="chart-wrap">
+          <canvas id="linePlayers"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card">
+        <h6>Players — latest hour</h6>
+        <div class="chart-wrap">
+          <canvas id="piePlayers"></canvas>
+        </div>
+        <div id="playersTableWrap" class="mt-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row: Reviews -->
+  <div class="row mb-4 align-items-start">
+    <div class="col-lg-8">
+      <div class="card">
+        <h5>Review score — daily (all genres)</h5>
+        <div class="chart-wrap">
+          <canvas id="lineReviews"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card">
+        <h6>Review score — latest hour</h6>
+        <div class="chart-wrap">
+          <canvas id="pieReviews"></canvas>
+        </div>
+        <div id="reviewsTableWrap" class="mt-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row: Price -->
+  <div class="row mb-4 align-items-start">
+    <div class="col-lg-8">
+      <div class="card">
+        <h5>Price — daily (all genres)</h5>
+        <div class="chart-wrap">
+          <canvas id="linePrice"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-4">
+      <div class="card">
+        <h6>Price — latest hour</h6>
+        <div class="chart-wrap">
+          <canvas id="piePrice"></canvas>
+        </div>
+        <div id="priceTableWrap" class="mt-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- All-time -->
+  <div class="row mb-4">
+    <div class="col-lg-6">
+      <div class="card">
+        <h5>All-Time Players — Pie</h5>
+        <div class="chart-wrap">
+          <canvas id="allTimePlayersCircle"></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="card">
+        <h5>All-Time Players — Line (prep for clickable dots)</h5>
+        <div class="chart-wrap">
+          <canvas id="allTimePlayersLine"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+function colorForIndex(i){ return `hsl(${(i*47)%360} 70% 50%)`; }
+
+let lineChart=null, pieChart=null;
+
+async function fetchJSON(path){
+  try{
+    const r = await fetch(path);
+    if(!r.ok) return null;
+    return await r.json();
+  }catch{ return null; }
+}
+
+function filterByGranularity(arr, gran){
+  if(gran==="all-time") return arr;
+
+  return arr.filter(p=>{
+    const d = new Date(p.timestamp);
+    const now = new Date();
+    if(gran==="year")  return d.getFullYear()===now.getFullYear();
+    if(gran==="month") return d.getFullYear()===now.getFullYear() && d.getMonth()===now.getMonth();
+    if(gran==="day")   return d.toDateString()===now.toDateString();
+    if(gran==="hour")  return d.toISOString().slice(0,13)===now.toISOString().slice(0,13);
+    return true;
+  });
+}
+
+function renderLine(labels, series, metric){
+  if(lineChart) lineChart.destroy();
+  lineChart=new Chart($("lineChart"),{
+    type:'line',
+    data:{
+      labels,
+      datasets:series.map((s,i)=>({
+        label:s.label,
+        data:s.data,
+        borderColor:colorForIndex(i),
+        tension:.25,
+        pointRadius:2
+      }))
+    },
+    options:{
+      responsive:true,
+      plugins:{legend:{position:"right"}},
+      scales:{y:{title:{display:true,text:metric}}}
+    }
+  });
+}
+
+function renderPie(labels, values){
+  if(pieChart) pieChart.destroy();
+  pieChart=new Chart($("pieChart"),{
+    type:"pie",
+    data:{labels,datasets:[{data:values,backgroundColor:labels.map((_,i)=>colorForIndex(i))}]},
+    options:{responsive:true,plugins:{legend:{position:"right"}}}
+  });
+}
+
+async function loadAndRender(){
+  const dim=$("dimensionSelect").value;
+  const metric=$("metricSelect").value;
+  const gran=$("timeGranularitySelect").value;
+
+  const base=`DATA/player_counts/all-time/${dim}`;
+  const cats = await fetchJSON(base);
+  if(!cats) return alert("No data folder");
+
+  const labels=[];
+  const series=[];
+
+  for(const cat of Object.keys(cats)){
+    const arr=await fetchJSON(`${base}/${cat}.json`) || [];
+    const filtered=filterByGranularity(arr,gran);
+
+    filtered.forEach(p=>{
+      if(!labels.includes(p.timestamp)) labels.push(p.timestamp);
+    });
+
+    series.push({
+      label:cat,
+      data:filtered.map(p=>p[metric]||0)
+    });
+  }
+
+  labels.sort();
+  renderLine(labels,series,metric);
+
+  renderPie(
+    series.map(s=>s.label),
+    series.map(s=>s.data.at(-1)||0)
+  );
+}
+
+$("loadBtn").addEventListener("click",loadAndRender);
+loadAndRender();
+</script>
+
+</body>
+</html>

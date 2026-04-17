@@ -1,0 +1,383 @@
+{
+  "timestamp": "2025-12-16T13:55:58.867Z",
+  "data": {
+    "Indie": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Action": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Adventure": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Casual": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Singleplayer": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Multiplayer": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "RPG": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Simulation": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Strategy": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Early Access": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "2D": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "3D": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Free to Play": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Atmospheric": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Colorful": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Story Rich": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Fantasy": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Exploration": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Cute": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Puzzle": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Pixel Graphics": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Combat": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "First-Person": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Action-Adventure": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Sports": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Horror": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Sci-Fi": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Third-Person": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Shooter": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "PvE": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "PvP": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Sexual-Content": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Racing": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Open World": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Survival": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Platformer": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Cartoony": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Comedy": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "FPS": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "VR": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Dating Sim": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    },
+    "Zombies": {
+      "totalPlayers": 0,
+      "count": 0,
+      "avgPlayersPerGame": 0,
+      "percentage": 0,
+      "avgPrice": 0,
+      "avgReviewScore": 0,
+      "positiveRatio": 0
+    }
+  }
+}

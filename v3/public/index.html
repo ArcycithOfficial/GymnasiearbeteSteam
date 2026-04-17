@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Steam Interactive Analytics — Polished Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{font-family:Arial,sans-serif;margin:20px;background:#f6f7fb;color:#111;}
+h1{margin-bottom:20px;}
+.controls{display:flex;gap:10px;align-items:center;margin-bottom:15px;flex-wrap:wrap;}
+button, select{padding:5px 10px;border-radius:5px;border:none;}
+button{background:#4285f4;color:white;cursor:pointer;}
+button:hover{background:#3367d6;}
+.card{background:white;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,0.06);padding:15px;margin-bottom:20px;}
+.chart-wrap{height:350px;}
+.kpi{display:flex;gap:20px;margin-bottom:20px;flex-wrap:wrap;}
+.kpi div{flex:1;background:white;padding:15px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.08);}
+.kpi strong{display:block;margin-bottom:5px;color:#333;}
+</style>
+</head>
+<body>
+
+<h1>Steam Analytics — Interactive Dashboard</h1>
+
+<div class="controls">
+  <select id="dimensionSelect">
+    <option value="genres">Genres</option>
+    <option value="modes">Modes</option>
+    <option value="platforms">Platforms</option>
+  </select>
+
+  <select id="metricSelect">
+    <option value="totalPlayers">Players</option>
+    <option value="avgReviewScore">Avg Score</option>
+    <option value="avgPrice">Avg Price</option>
+    <option value="positiveRatio">Positive Ratio</option>
+  </select>
+
+  <button id="zoomOut">Zoom Out</button>
+  <button id="loadBtn">Refresh</button>
+</div>
+
+<div class="kpi">
+  <div><strong>Total Players</strong><span id="kpiPlayers">0</span></div>
+  <div><strong>Top Category</strong><span id="kpiTop">-</span></div>
+  <div><strong>Avg Score</strong><span id="kpiAvgScore">0</span></div>
+</div>
+
+<div class="card">
+  <h3>Stacked Area Chart — Category Comparison</h3>
+  <div class="chart-wrap"><canvas id="stackedChart"></canvas></div>
+</div>
+
+<div class="card">
+  <h3>Distribution Pie Chart</h3>
+  <div class="chart-wrap"><canvas id="pieChart"></canvas></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const colorForIndex = i => `hsl(${(i*47)%360} 70% 50%)`;
+
+let stackedChart=null, pieChart=null;
+let currentGranularity = "all-time";
+
+// Hardcoded categories
+const DIMENSIONS = {
+  genres: ["Action","Adventure","RPG","Strategy","Simulation","Indie","Casual","Sports","Racing"],
+  modes: ["Singleplayer","Multiplayer","Co-op","MMO"],
+  platforms: ["windows","linux","mac"]
+};
+
+const GRANULARITY_PATH = {
+  "all-time": "all-time",
+  "year": "yearly",
+  "month": "monthly",
+  "day": "daily",
+  "hour": "hourly"
+};
+
+const GRANULARITY_ORDER = ["all-time","year","month","day","hour"];
+
+// Fetch JSON safely
+async function fetchJSON(path){
+  try{
+    const r = await fetch(path);
+    if(!r.ok) return null;
+    return await r.json();
+  }catch{
+    return null;
+  }
+}
+
+// Zoom filter
+function filterByGranularity(arr, gran){
+  if(gran==="all-time") return arr;
+  const now = new Date();
+  return arr.filter(p=>{
+    const d = new Date(p.timestamp);
+    if(gran==="year") return d.getFullYear()===now.getFullYear();
+    if(gran==="month") return d.getFullYear()===now.getFullYear() && d.getMonth()===now.getMonth();
+    if(gran==="day") return d.toDateString()===now.toDateString();
+    if(gran==="hour") return d.toISOString().slice(0,13)===now.toISOString().slice(0,13);
+    return true;
+  });
+}
+
+// Draw stacked area chart
+function drawStacked(labels, series, metric){
+  if(stackedChart) stackedChart.destroy();
+  const ctx = $("stackedChart");
+  stackedChart = new Chart(ctx,{
+    type:'line',
+    data:{
+      labels,
+      datasets:series.map((s,i)=>({
+        label:s.label,
+        data:s.data,
+        borderColor:colorForIndex(i),
+        backgroundColor:colorForIndex(i).replace('70%','30%'),
+        fill:true,
+        tension:0.25,
+        pointRadius:0
+      }))
+    },
+    options:{
+      responsive:true,
+      plugins:{legend:{position:"right"}},
+      interaction:{mode:'index',intersect:false},
+      scales:{
+        y:{title:{display:true,text:metric}, stacked:true},
+        x:{title:{display:true,text:"Time"}, stacked:true}
+      },
+      onClick:(evt, elements)=>{
+        if(!elements.length) return;
+        const next = GRANULARITY_ORDER.indexOf(currentGranularity)+1;
+        if(next<GRANULARITY_ORDER.length){
+          currentGranularity = GRANULARITY_ORDER[next];
+          loadAndRender();
+        }
+      }
+    }
+  });
+}
+
+// Draw pie chart
+function drawPie(labels, values){
+  if(pieChart) pieChart.destroy();
+  const ctx = $("pieChart");
+  pieChart = new Chart(ctx,{
+    type:"pie",
+    data:{labels,datasets:[{data:values, backgroundColor:labels.map((_,i)=>colorForIndex(i))}]},
+    options:{responsive:true,plugins:{legend:{position:"right"}}}
+  });
+}
+
+// Load and render everything
+async function loadAndRender(){
+  const dim = $("dimensionSelect").value;
+  const metric = $("metricSelect").value;
+  currentGranularity = $("timeGranularitySelect").value;
+
+  const categories = DIMENSIONS[dim];
+  const folder = GRANULARITY_PATH[currentGranularity];
+  const base = `DATA/player_counts/${folder}/${dim}`;
+
+  const labelsSet = new Set();
+  const series = [];
+  const avgScores = [];
+
+  for(const cat of categories){
+    const arr = await fetchJSON(`${base}/${cat}.json`);
+    if(!Array.isArray(arr)) continue;
+
+    const filtered = filterByGranularity(arr, currentGranularity);
+    filtered.forEach(p=>labelsSet.add(p.timestamp));
+
+    series.push({label:cat, data:filtered.map(p=>p[metric] ?? 0)});
+    avgScores.push(...filtered.map(p=>p.avgReviewScore ?? 0));
+  }
+
+  const labels = [...labelsSet].sort();
+  drawStacked(labels, series, metric);
+
+  drawPie(
+    series.map(s=>s.label),
+    series.map(s=>s.data.at(-1) ?? 0)
+  );
+
+  // KPIs
+  const totals = series.map(s=>s.data.at(-1) ?? 0);
+  $("kpiPlayers").textContent = totals.reduce((a,b)=>a+b,0).toLocaleString();
+  const maxIndex = totals.indexOf(Math.max(...totals));
+  $("kpiTop").textContent = series[maxIndex]?.label ?? "-";
+  $("kpiAvgScore").textContent = (avgScores.reduce((a,b)=>a+b,0)/Math.max(avgScores.length,1)).toFixed(2);
+}
+
+// Zoom out button
+$("zoomOut").onclick = ()=>{
+  const i = GRANULARITY_ORDER.indexOf(currentGranularity);
+  if(i>0){ currentGranularity = GRANULARITY_ORDER[i-1]; loadAndRender(); }
+};
+
+$("loadBtn").onclick = loadAndRender;
+loadAndRender();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "steam-data-collector",
+  "version": "1.0.0",
+  "description": "Collects Steam player data by genre and stores it hourly with daily/weekly/monthly/yearly aggregation",
+  "main": "SCRIPTS/index.js",
+  "type": "module",
+  "dependencies": {
+    "axios": "^1.7.2",
+    "node-fetch": "^3.3.2"
+  },
+  "scripts": {
+    "start": "node SCRIPTS/index.js"
+  }
+}
